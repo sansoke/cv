@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<article class="post-page">
+  <div class="post-shell">
+    <a class="back-link" href="{{ '/blog.html' | relative_url }}">← 글 목록으로</a>
+
+    <header class="post-header">
+      {% if page.categories and page.categories.size > 0 %}
+      <div class="tag-row" aria-label="글 분류">
+        {% for category in page.categories %}
+        <span class="tag">{{ category }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+        {% if page.reading_time %}<span aria-hidden="true">·</span><span>{{ page.reading_time }}</span>{% endif %}
+      </div>
+    </header>
+
+    <div class="post-content">
+      {{ content }}
+    </div>
+
+    <footer class="post-footer">
+      <a class="button button-secondary" href="{{ '/blog.html' | relative_url }}">← 모든 글 보기</a>
+      <nav class="post-pagination" aria-label="이전 및 다음 글">
+        {% if page.previous %}
+        <a class="pagination-link pagination-previous" href="{{ page.previous.url | relative_url }}">
+          <span>이전 글</span>
+          <strong>{{ page.previous.title }}</strong>
+        </a>
+        {% endif %}
+        {% if page.next %}
+        <a class="pagination-link pagination-next" href="{{ page.next.url | relative_url }}">
+          <span>다음 글</span>
+          <strong>{{ page.next.title }}</strong>
+        </a>
+        {% endif %}
+      </nav>
+    </footer>
+  </div>
+</article>
